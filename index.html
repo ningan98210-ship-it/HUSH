@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUSH 無月之夜</title>
+<meta name="claude:search" content="HUSH 無月之夜是一個獸人與人類互相安撫的星際聯動世界觀網站。首屏是滿版插圖、霓虹粉與青色的發光大標題、粉嫩的入境廣播卡、人類比例點陣圖、心跳緊張度實驗、可以左右滑的交友 App「伴心」、獸人群組聊天、分成陸海空三類的獸族圖鑑、地點圖卡、無月之夜監獄紀錄，以及可以產出 Caveduck 用戶資料的入境登記精靈。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+/* VOICE occasion, cute and wondrous: a neon spaceport that turns out to be soft inside
+   IDEA the Grenwa spaceport's arrival system: an airlock that opens to your heartbeat, a port HUD, a pastel welcome broadcast
+   PICTURE full-bleed NAI art in every section, a glowing pink-to-cyan title, a 200-dot census with one pink heart
+   COLOUR deep space #090a1d, neon pink #ff5fa2, cyan #46e6ff, violet #8b5cff, butter #ffd76a, cream #fff4ea
+   TYPE Noto Sans TC 900 display + Noto Sans TC text + Chakra Petch for HUD labels and numbers
+   LAYOUT full-bleed hero with stat ribbon; alternating image/text spreads; sticky image beside the chat; stack under 860px */
+:root{color-scheme:dark;--bg:#090a1d;--bg2:#0f1130;--card:#151843;--line:#262a66;--ink:#fff4ea;--mute:#b8bbe0;--pink:#ff5fa2;--cyan:#46e6ff;--vio:#8b5cff;--butter:#ffd76a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:900;text-wrap:balance}
+p{margin:0 0 1em;max-width:36em}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.hud{font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:.12em;font-size:13px;color:var(--cyan)}
+.sh{margin-bottom:30px}
+.sh .hud{display:block;margin-bottom:10px}
+.sh h2{font-size:clamp(34px,5vw,56px)}
+.sh p{color:var(--mute);font-size:17px;margin:14px 0 0}
+.glow{background:linear-gradient(100deg,var(--pink),#ffb3d6 35%,var(--cyan) 70%,#b9f6ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #ff5fa255)}
+.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--pink);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--butter);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+.nav .logo{font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:.2em;color:var(--cyan)}
+.nav .links{display:flex;gap:18px;margin-left:auto}
+.nav .wrap>*,.nav .links>*{flex:none}
+.nav a{color:var(--mute);text-decoration:none;font-size:14.5px;padding:8px 0}
+.nav a:hover,.nav a:focus-visible{color:var(--ink)}
+.nav .lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:2px}
+.nav .lang a{font-size:13px;padding:3px 10px;border-radius:99px}
+.nav .lang a[aria-current]{background:var(--ink);color:#1a1840;font-weight:700}
+.nav .clock{font-family:"Chakra Petch",sans-serif;font-size:13px;color:var(--pink);border:1px solid #ff5fa255;border-radius:6px;padding:2px 8px}
+</style>
+<nav class="nav"><div class="wrap"><span class="logo">HUSH.PORT</span><span class="lang"><a href="index.html" aria-current="page">繁中</a><a href="ja.html">日本語</a></span><span class="clock" id="clock">格倫瓦 00:00</span><div class="links"><a href="#comfort">互相安撫</a><a href="#cats">撫慰貓咪</a><a href="#match">配對</a><a href="#pack">窩</a><a href="#beasts">獸族</a><a href="#places">地點</a><a href="#night">無月之夜</a><a href="#register">入境登記</a></div></div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden}
+.hero .art{position:relative;width:100%;aspect-ratio:1920/1088;max-height:86svh;overflow:hidden}
+.hero img.bg{display:block;width:100%;height:100%;object-fit:cover;object-position:30% 60%}
+.hero .art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#090a1d00,var(--bg))}
+.hero .in{position:relative;z-index:1;max-width:1200px;margin:-48px auto 0;padding:0 max(5vw,16px) clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(60px,11vw,150px);letter-spacing:.04em;line-height:.95}
+@media(max-width:640px){.hero .in{margin-top:4px}.hero .en{letter-spacing:.16em}}
+.hero .en{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(18px,2.4vw,30px);letter-spacing:.3em;color:#fff;margin-top:6px;text-shadow:0 0 20px #8b5cffaa}
+.hero .tag{font-size:clamp(19px,2.2vw,25px);font-weight:700;margin:22px 0 0;max-width:24em;line-height:1.6}
+.hero .tag b{color:var(--pink)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:34px;border:1px solid #46e6ff66;border-radius:14px;overflow:hidden;background:#090a1daa;backdrop-filter:blur(6px);max-width:820px}
+.stats div{padding:12px 14px;border-right:1px solid #46e6ff33;text-align:center}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,2.8vw,32px);line-height:1.1;white-space:nowrap}
+.stats span{font-size:12.5px;color:var(--mute)}
+.stats .c1 b{color:var(--cyan)}.stats .c2 b{color:var(--butter)}.stats .c3 b{color:var(--pink)}.stats .c4 b{color:var(--vio)}.stats .c5 b{color:#7dffc4}
+@media(max-width:640px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div:nth-child(3){border-right:0}.stats div:nth-child(n+4){border-top:1px solid #46e6ff33}}
+</style>
+<header class="hero">
+  <div class="art"><img class="bg" src="img/hero.webp" alt="人類提著菜走在前面，一整窩巨獸排隊跟著回家"></div>
+  <div class="in">
+    <div class="hud">ARCHIVE // GRENWA // HUMAN-BEASTFOLK COEXISTENCE</div>
+    <h1 class="glow" style="margin-top:14px">無月之夜</h1>
+    <div class="en">HUSH・THE MOONLESS NIGHT</div>
+    <p class="tag">在這顆星球上，<b>人類的心跳</b>是最珍貴的東西。<br>對獸人來說，人類就像貓一樣。</p>
+    <div class="stats">
+      <div class="c1"><b>2</b><span>顆月亮</span></div>
+      <div class="c2"><b>200</b><span>年前拂曉號墜落</span></div>
+      <div class="c3"><b>&lt;0.5%</b><span>居民是人類</span></div>
+      <div class="c4"><b>47</b><span>名在逃者</span></div>
+      <div class="c5"><b>1 對多</b><span>心跳配對</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.welcome{position:relative;border:1px solid #46e6ff55;border-radius:20px;padding:14px;background:#0c0e2a;box-shadow:0 0 0 4px #46e6ff11}
+.welcome .bar{display:flex;gap:8px;align-items:center;font-family:"Chakra Petch",sans-serif;font-size:12px;color:var(--mute);padding:2px 6px 12px}
+.welcome .bar i{width:10px;height:10px;border-radius:50%;background:var(--pink)}.welcome .bar i+i{background:var(--butter)}.welcome .bar i+i+i{background:#7dffc4}
+.pastel{border-radius:16px;padding:clamp(22px,4vw,40px);background:linear-gradient(135deg,#ffe3f1,#fff4ea 45%,#dff9ff);color:#2a2560;display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:24px;align-items:center}
+.pastel .k{display:inline-block;background:#fff;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700;color:var(--pink);box-shadow:0 2px 0 #ffc6de}
+.pastel h2{font-size:clamp(28px,4vw,42px);margin:12px 0 12px}
+.pastel h2 em{font-style:normal;color:var(--pink)}
+.pastel p{color:#4b4680;margin:0}
+.mascot{width:100%;max-width:170px;justify-self:center}
+.mascot .b{animation:bob 2.6s ease-in-out infinite;transform-origin:85px 150px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.ticker{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ticker span{background:#fff;border-radius:99px;padding:4px 12px;font-size:13px;color:#4b4680;box-shadow:0 2px 0 #e6dff5}
+@media(max-width:640px){.pastel{grid-template-columns:minmax(0,1fr)}.mascot{max-width:130px;order:-1}}
+</style>
+<section class="band" style="padding-top:clamp(24px,4vw,56px)">
+  <div class="wrap">
+    <div class="welcome">
+      <div class="bar"><i></i><i></i><i></i><span>PORT BROADCAST // 入境廣播 // CH.07</span></div>
+      <div class="pastel">
+        <div>
+          <span class="k">鐵杉港入境廣播 ♡</span>
+          <h2>歡迎來到格倫瓦，<br><em>親愛的人類！</em></h2>
+          <p>這裡是銀河邊緣的獸人行星。兩百年前，你的祖先搭著移民方舟「拂曉號」迫降在河灘上，從此在這裡扎根。這顆星球上的獸人都很需要你，天冷的話，就近找一位獸人取暖吧。</p>
+          <div class="ticker"><span>今日狂暴指數：低 ☀</span><span>熊用電梯：正常運作</span><span>伴心 App：今晚新增配對 128 組 ♡</span></div>
+        </div>
+        <svg class="mascot" viewBox="0 0 170 170" aria-hidden="true"><g class="b"><ellipse cx="85" cy="160" rx="50" ry="7" fill="#e9dff5"/><circle cx="48" cy="52" r="20" fill="#ffb98a"/><circle cx="122" cy="52" r="20" fill="#ffb98a"/><circle cx="48" cy="52" r="10" fill="#ff8fb8"/><circle cx="122" cy="52" r="10" fill="#ff8fb8"/><ellipse cx="85" cy="100" rx="62" ry="56" fill="#ffb98a"/><ellipse cx="85" cy="114" rx="34" ry="26" fill="#fff4ea"/><circle cx="64" cy="92" r="6" fill="#2a2560"/><circle cx="106" cy="92" r="6" fill="#2a2560"/><circle cx="66" cy="90" r="2" fill="#fff"/><circle cx="108" cy="90" r="2" fill="#fff"/><ellipse cx="85" cy="106" rx="7" ry="5" fill="#2a2560"/><path d="M78 116 Q85 122 92 116" stroke="#2a2560" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="52" cy="110" rx="9" ry="6" fill="#ff8fb8" opacity=".6"/><ellipse cx="118" cy="110" rx="9" ry="6" fill="#ff8fb8" opacity=".6"/><path d="M85 140 c-5-6-14-2-11 4l11 9 11-9c3-6-6-10-11-4z" fill="#ff5fa2"/></g></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.need{position:relative;border-radius:22px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;background:var(--card)}
+.need img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.need::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#090a1d00 30%,#090a1df2 85%)}
+.need .tx{position:relative;padding:26px}
+.need .hud{color:var(--pink)}.need.b .hud{color:var(--cyan)}
+.need h3{font-size:clamp(26px,3vw,34px);margin:8px 0 10px}
+.need p{color:#e6e4f7;margin:0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.rule{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg2)}
+.rule .n{font-family:"Chakra Petch",sans-serif;color:var(--cyan);font-size:13px}
+.rule b{display:block;font-size:22px;margin:4px 0}
+.rule b i{font-style:normal;color:var(--pink)}
+.rule p{color:var(--mute);font-size:15px;margin:0}
+.lab{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;border-radius:22px;padding:clamp(18px,3vw,30px);background:linear-gradient(120deg,#1a1450,#0f1130);border:1px solid var(--line)}
+.ecg{position:relative;height:120px;border-radius:14px;background:#07081a;overflow:hidden;border:1px solid #ff5fa244}
+.ecg svg{position:absolute;inset:0;width:200%;height:100%;animation:run var(--spd,2.4s) linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.read{display:flex;gap:28px;margin-top:14px;flex-wrap:wrap}
+.read b{display:block;font-family:"Chakra Petch",sans-serif;font-size:36px;line-height:1.1;white-space:nowrap}
+.read span{font-size:13px;color:var(--mute)}
+.lab label{display:block;font-weight:700;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--pink);height:44px}
+.say{min-height:3.4em;color:var(--mute);font-size:15px;margin:4px 0 0}
+@media(max-width:860px){.duo,.rules,.lab{grid-template-columns:minmax(0,1fr)}.need{min-height:360px}}
+</style>
+<section class="band" id="comfort">
+  <div class="wrap">
+    <div class="sh"><span class="hud">// 01 // MUTUAL COMFORT</span><h2>互相安撫</h2><p>這個世界只有一條鐵則：獸人需要人類，人類也需要獸人。</p></div>
+    <div class="duo">
+      <article class="need"><img src="img/calm.webp" alt="闖禍的黑豹低頭把鼻子塞進人類手心"><div class="tx"><span class="hud">BEASTFOLK ← HUMAN</span><h3>獸人需要人類</h3><p>獸人偶爾會狂暴。失眠太久、受了重傷、氣到極點，都可能讓他們失控。藥物和儀器只能暫時壓住，真正能讓他們平靜下來的，是人類的心跳。</p></div></article>
+      <article class="need b"><img src="img/soothe.webp" alt="人類睡在獸人大衣裡"><div class="tx"><span class="hud">HUMAN ← BEASTFOLK</span><h3>人類也需要獸人</h3><p>格倫瓦的冬天很長，人類又特別怕冷。獸人體溫高、毛茸茸、塊頭又大，靠在他們身上，人類會睡得特別沉。</p></div></article>
+    </div>
+    <div class="rules">
+      <div class="rule"><span class="n">RULE 01</span><b>越近<i>越有效</i></b><p>隔著一道牆就聽得見，貼在胸口最快。</p></div>
+      <div class="rule"><span class="n">RULE 02</span><b>越久<i>越有效</i></b><p>小脾氣幾分鐘就好，大發作可能得守上一整夜。</p></div>
+      <div class="rule"><span class="n">RULE 03</span><b>越安心<i>越有效</i></b><p>人類一緊張就不靈了，所以獸人得先讓人類安心。</p></div>
+    </div>
+    <div class="lab">
+      <div>
+        <div class="ecg"><svg viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path id="ecgPath" fill="none" stroke="#ff5fa2" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+        <div class="read"><div><b id="bpm">72</b><span>人類心跳（每分鐘）</span></div><div><b id="calm">88%</b><span>獸人的平靜程度</span></div></div>
+      </div>
+      <div>
+        <label for="nerve">心跳實驗：一隻狂暴的巨狼站在你面前，你有多緊張？</label>
+        <input type="range" id="nerve" min="0" max="100" value="15">
+        <p class="say" id="say" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#cats{background:var(--bg2)}
+.cats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.census{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--bg)}
+.census .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px;margin:18px 0}
+.dots i{aspect-ratio:1;border-radius:50%;background:#2a2f6e}
+.dots i.h{background:var(--pink);box-shadow:0 0 12px var(--pink);animation:thump 1s ease-in-out infinite}
+.census b{color:var(--pink)}
+.traits{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.traits li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;border-radius:18px;padding:14px 16px;background:var(--card)}
+.traits i{font-style:normal;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--pink),var(--vio))}
+.traits b{display:block;font-size:17px}
+.traits span{color:var(--mute);font-size:15px}
+.free{margin-top:16px;border-radius:18px;padding:16px 18px;background:linear-gradient(120deg,#ff5fa222,#46e6ff22);font-weight:700}
+@media(max-width:860px){.cats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cats">
+  <div class="wrap">
+    <div class="sh"><span class="hud">// 02 // HUMANS ARE CATS</span><h2>人類是撫慰貓咪</h2><p>獸人看人類的眼光，跟我們看貓差不多——小小一隻、很稀有，一靠近就讓人安心。</p></div>
+    <div class="cats">
+      <div class="census">
+        <div class="hd"><span class="hud" style="color:var(--mute)">GRENWA CENSUS</span><span>每一點代表 1 位居民</span></div>
+        <div class="dots" id="dots"></div>
+        <p style="margin:0">在格倫瓦隨便挑 200 位居民，大約只有 <b>1 位</b>是人類。剩下的，全都是想坐在那 1 位旁邊的獸人。</p>
+      </div>
+      <div>
+        <ul class="traits">
+          <li><i aria-hidden="true">🐾</i><div><b>小小一隻</b><span>只到多數獸人的胸口，一隻手就能抱起來。</span></div></li>
+          <li><i aria-hidden="true">❄</i><div><b>怕冷</b><span>天一冷就自己找最暖的地方鑽，常常是獸人的外套裡。</span></div></li>
+          <li><i aria-hidden="true">♡</i><div><b>心跳像呼嚕聲</b><span>獸人說，把耳朵貼在人類胸口，比任何音樂都好聽。</span></div></li>
+          <li><i aria-hidden="true">✦</i><div><b>不能勉強</b><span>人類會自己決定要靠在誰身邊。被選中的獸人通常會得意好幾天。</span></div></li>
+          <li><i aria-hidden="true">☺</i><div><b>要先打招呼</b><span>別突然摸人類的頭，先蹲下來，讓對方看清楚你。</span></div></li>
+        </ul>
+        <p class="free">人類受人寵愛，也受人尊敬。他們不屬於任何人，是他們自己選擇了要陪在誰身邊。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.prules{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.prules li{border-left:3px solid var(--cyan);padding:4px 0 4px 16px}
+.prules b{font-size:17px}
+.prules span{display:block;color:var(--mute);font-size:15px}
+.app{justify-self:center;width:100%;max-width:370px;border-radius:38px;padding:12px;background:#05061a;border:1px solid var(--line);box-shadow:0 30px 60px #0008,0 0 0 6px #151843}
+.scr{border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#1b1550,#0f1130)}
+.abar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px}
+.abar b{font-size:20px;letter-spacing:.04em}
+.abar b i{font-style:normal;color:var(--pink)}
+.atabs{display:flex;gap:4px;background:#0a0b22;border-radius:99px;padding:3px}
+.atabs button{font:inherit;font-size:13px;border:0;border-radius:99px;padding:6px 12px;min-height:34px;background:transparent;color:var(--mute);cursor:pointer}
+.atabs button.on{background:var(--pink);color:#fff;font-weight:700}
+.deck{position:relative;margin:4px 12px 0;aspect-ratio:3/4}
+.pf{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#151843;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .35s ease,opacity .35s ease;box-shadow:0 12px 30px #0007}
+.pf img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#070820ee 88%)}
+.pf .info{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:16px}
+.pf .nm{font-size:24px;font-weight:900}
+.pf .nm small{font-size:14px;font-weight:500;color:var(--mute);margin-left:6px}
+.pf .bio{font-size:14.5px;margin:4px 0 8px}
+.pf .tg{display:flex;gap:6px;flex-wrap:wrap}
+.pf .tg span{font-size:12px;border-radius:99px;padding:2px 9px;background:#ffffff22;backdrop-filter:blur(4px)}
+.pf .hb{position:absolute;top:12px;right:12px;z-index:1;background:#090a1dcc;border:1px solid var(--pink);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700;color:#ffd1e6}
+.pf .liked{position:absolute;top:12px;left:12px;z-index:1;background:#ffffffe8;color:#c2185b;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.pf .stamp{position:absolute;top:70px;z-index:2;font-size:30px;font-weight:900;border:4px solid;border-radius:10px;padding:2px 12px;opacity:0;transition:opacity .15s}
+.pf .stamp.y{left:18px;color:#7dffc4;transform:rotate(-14deg)}.pf .stamp.n{right:18px;color:#ff8a8a;transform:rotate(14deg)}
+.acts{display:flex;justify-content:center;gap:22px;padding:14px 0 16px}
+.acts button{width:60px;height:60px;border-radius:50%;border:0;font-size:26px;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px #0006}
+.acts .no{background:#fff;color:#8a8fc0}.acts .yes{background:var(--pink);color:#fff;width:68px;height:68px;font-size:30px}
+.toast{min-height:2.8em;margin:0 16px 14px;font-size:14px;color:#ffd1e6;text-align:center}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px;border:2px dashed var(--line);border-radius:22px}
+.nestv{padding:6px 14px 16px;min-height:440px}
+.nestv svg{display:block;width:100%;max-width:300px;margin:0 auto}
+.nl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.nl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:#0a0b22;border-radius:14px;padding:6px 8px}
+.nl img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.nl b{font-size:15px}.nl span{display:block;font-size:12px;color:var(--mute)}
+.nl button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:99px;padding:4px 10px;min-height:32px;cursor:pointer}
+@media(max-width:860px){.match{grid-template-columns:minmax(0,1fr)}}
+.match{align-items:center}
+</style>
+<section class="band" id="match">
+  <div class="wrap">
+    <div class="sh"><span class="hud">// 03 // HEARTBEAT MATCHING</span><h2>心跳配對</h2><p>每個獸人都有一種最合得來的心跳。聽見對的那一個時，他們會不由自主地停下來，耳朵轉過去，尾巴慢下來。格倫瓦最多人用的交友 App「伴心」，就是專門替人類和獸人做心跳配對的地方。</p></div>
+    <div class="match">
+      <ul class="prules">
+        <li><b>先測相容度</b><span>配對前，獸人可以透過 App 即時聽你十秒的心跳，越能平靜下來，相容度就越穩定。</span></li>
+        <li><b>人類點頭才算數</b><span>配對要人類同意才算數，人類也可以隨時解除。獸人能做的，只有努力讓人類想留下來。</span></li>
+        <li><b>一個人類，可以配好幾個獸人</b><span>人類和配對的獸人們，合起來就叫做一個「窩」。</span></li>
+        <li><b>配對的信物</b><span>人類會親手打一個繩結，繫在獸人的手腕上。獸人通常捨不得拿下來，連洗澡都戴著。</span></li>
+        <li><b>沒有窩的獸人</b><span>只能每天刷新 App，等人類滑到自己。</span></li>
+      </ul>
+      <div class="app" aria-label="伴心交友 App 範例">
+        <div class="scr">
+          <div class="abar"><b>伴心<i>♡</i></b><div class="atabs" role="tablist"><button type="button" class="on" data-v="swipe" role="tab">探索</button><button type="button" data-v="nest" role="tab" id="nestTab">我的窩 0</button></div></div>
+          <div id="vSwipe">
+            <div class="deck" id="deck"></div>
+            <div class="acts"><button type="button" class="no" id="no" aria-label="略過">✕</button><button type="button" class="yes" id="yes" aria-label="配對">♡</button></div>
+            <p class="toast" id="toast" aria-live="polite">往右滑或按 ♡ 配對，往左滑或按 ✕ 略過。</p>
+          </div>
+          <div id="vNest" class="nestv" hidden>
+            <svg viewBox="0 0 340 340" id="nest" aria-hidden="true"></svg>
+            <ul class="nl" id="nl"></ul>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#pack{background:var(--bg2)}
+.pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.stick{position:sticky;top:84px;border-radius:22px;overflow:hidden}
+.stick img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.stick figcaption{font-size:13px;color:var(--mute);padding:10px 4px 0}
+.phone{border-radius:28px;background:#0b0c22;border:1px solid var(--line);padding:16px;max-width:460px}
+.phone .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:0 4px 12px;margin-bottom:12px}
+.phone .top b{font-size:16px}
+.phone .top span{font-size:12.5px;color:var(--mute)}
+.msg{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;margin:10px 0;align-items:end}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#1a1840}
+.bub{background:var(--card);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:15px;max-width:85%}
+.bub small{display:block;font-size:12px;color:var(--mute)}
+.msg.me{grid-template-columns:minmax(0,1fr)}
+.msg.me .bub{justify-self:end;background:var(--pink);color:#fff;border-radius:16px 16px 4px 16px}
+.sys{text-align:center;font-size:12.5px;color:var(--mute);margin:12px 0}
+@media(max-width:860px){.pack{grid-template-columns:minmax(0,1fr)}.stick{position:static}}
+</style>
+<section class="band" id="pack">
+  <div class="wrap">
+    <div class="sh"><span class="hud">// 04 // THE PACK</span><h2>窩裡的日常</h2><p>同一窩的獸人常為了誰坐人類旁邊吵架，吵完還是會擠在同一張沙發上。以下是某個窩的群組紀錄（範例）。</p></div>
+    <div class="pack">
+      <figure class="stick" style="margin:0"><img src="img/chosen.webp" alt="被人類選中的大熊抱著熟睡的人類，背後一群吃醋的巨獸"><figcaption>被人類主動靠過來，在獸人之間是可以炫耀一整個月的事。</figcaption></figure>
+      <div class="phone" aria-label="群組聊天範例">
+        <div class="top"><b>🏠 我們的窩（4）</b><span>今晚 21:40</span></div>
+        <div class="msg"><div class="av" style="background:#e9e7ff">豹</div><div class="bub"><small>雪豹</small>先說好，今天沙發左邊輪到我了。</div></div>
+        <div class="msg"><div class="av" style="background:#c9d1e8">狼</div><div class="bub"><small>灰狼</small>你上週連續三天了。</div></div>
+        <div class="msg"><div class="av" style="background:#d9c7b8">犀</div><div class="bub"><small>犀牛</small>我可以只靠著腳就好。</div></div>
+        <div class="msg"><div class="av" style="background:#e9e7ff">豹</div><div class="bub"><small>雪豹</small>你一坐下去沙發就塌了。</div></div>
+        <div class="msg"><div class="av" style="background:#c9d1e8">狼</div><div class="bub"><small>灰狼</small>人類剛剛說有點冷。</div></div>
+        <div class="sys">雪豹、灰狼、犀牛 正在輸入⋯</div>
+        <div class="msg"><div class="av" style="background:#e9e7ff">豹</div><div class="bub"><small>雪豹</small>外套口袋已經空出來了</div></div>
+        <div class="msg"><div class="av" style="background:#d9c7b8">犀</div><div class="bub"><small>犀牛</small>我煮了熱可可</div></div>
+        <div class="msg me"><div class="bub">你們都過來啦。</div></div>
+        <div class="msg"><div class="av" style="background:#c9d1e8">狼</div><div class="bub"><small>灰狼</small>！！！</div></div>
+        <div class="msg"><div class="av" style="background:#e9e7ff">豹</div><div class="bub"><small>雪豹</small>沙發是不是該換大一點的</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dextabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.dextabs button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--mute);cursor:pointer}
+.dextabs button.on{background:var(--ink);color:#1a1840;font-weight:700;border-color:var(--ink)}
+.dextabs button b{font-family:"Chakra Petch",sans-serif;margin-left:6px;opacity:.6}
+.dexwrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dex{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+.sp{flex:0 0 min(300px,82%);scroll-snap-align:start;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.sp .pic{position:relative;aspect-ratio:1;overflow:hidden}
+.sp .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.sp .pic .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:96px;font-weight:900;color:#ffffffd0;text-shadow:0 6px 30px #0006}
+.sp .pic .ph small{position:absolute;bottom:12px;font-size:12px;font-weight:500;color:#fff9;letter-spacing:.1em}
+.sp .zone{position:absolute;top:12px;left:12px;font-size:13px;font-weight:900;padding:3px 12px;border-radius:99px;color:#1a1840}
+.sp .zone.land{background:#ffd76a}.sp .zone.sea{background:#46e6ff}.sp .zone.air{background:#ffb3d6}
+.sp .body{padding:18px 20px 20px}
+.sp h3{font-size:23px;margin:0 0 2px}
+.sp .kind{font-size:13px;color:var(--cyan);font-family:"Chakra Petch",sans-serif;letter-spacing:.06em}
+.sp .one{color:var(--mute);font-size:15px;min-height:4.8em;margin:8px 0 0}
+.bars{display:grid;gap:7px;margin:12px 0}
+.bars div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;align-items:center;font-size:13.5px;color:var(--mute)}
+.bars s{display:block;height:8px;border-radius:4px;background:#2a2f6e;text-decoration:none;overflow:hidden}
+.bars s i{display:block;height:100%;border-radius:4px}
+.sp dl{display:grid;grid-template-columns:3em minmax(0,1fr);gap:4px 8px;margin:0;font-size:14px}
+.sp dt{color:var(--cyan)}.sp dt.x{color:var(--pink)}.sp dd{margin:0}
+.dexnav{display:flex;gap:10px}
+.dexnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:18px;cursor:pointer}
+.habits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.habits div{border-radius:18px;padding:16px 18px;background:var(--bg2);border:1px solid var(--line)}
+.habits b{display:block;font-size:17px;margin-bottom:4px}
+.habits p{color:var(--mute);font-size:14.5px;margin:0}
+@media(max-width:860px){.habits{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="beasts">
+  <div class="wrap">
+    <div class="sh"><span class="hud">// 05 // BEASTFOLK INDEX</span><h2>獸族圖鑑</h2><p>格倫瓦的獸族多到數不清，大致分成陸、海、空三大類。這裡列出人類最常遇到的幾種，創作者也可以自由加入新的獸族。</p></div>
+    <div class="dexwrap"><div class="dextabs" id="dextabs" role="tablist"></div><div class="dexnav"><button type="button" id="prev" aria-label="上一張">‹</button><button type="button" id="next" aria-label="下一張">›</button></div></div>
+    <div class="dex" id="dex"></div>
+    <div class="habits">
+      <div><b style="color:#ffd76a">陸族</b><p>人數最多，住在鐵杉港和山區。人類最常遇到的獸人，多半是陸族。</p></div>
+      <div><b style="color:#46e6ff">海族</b><p>化為人形就能上岸生活，但每隔幾天要回海裡泡一泡。海族的窩，家裡通常都有一個很大的浴缸。</p></div>
+      <div><b style="color:#ffb3d6">空族</b><p>住在高塔頂端和浮空島。耳朵和眼睛最好，能在很遠的地方聽見人類的心跳。</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#places{background:var(--bg2)}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pc{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.pc .im{aspect-ratio:4/3;position:relative;overflow:hidden}
+.pc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .im.art{background:linear-gradient(160deg,#3a1d6e,#0f1130 60%,#0b3a52)}
+.pc .im.art svg{position:absolute;inset:0;width:100%;height:100%}
+.pc .tx{padding:16px}
+.pc .hud{font-size:11.5px}
+.pc h3{font-size:20px;margin:4px 0 6px}
+.pc p{color:var(--mute);font-size:14.5px;margin:0}
+@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="places">
+  <div class="wrap">
+    <div class="sh"><span class="hud">// 06 // KEY LOCATIONS</span><h2>鐵杉港與它的角落</h2></div>
+    <div class="pgrid">
+      <article class="pc"><div class="im"><img src="img/port.webp" alt="鐵杉港的高塔、彩虹航道與三種尺寸的電梯" loading="lazy"></div><div class="tx"><span class="hud">01 // CAPITAL</span><h3>鐵杉港</h3><p>主城兼太空港。高塔沿著河岸層層往上長，電梯分三種尺寸：一般、大型、熊用。</p></div></article>
+      <article class="pc"><div class="im"><img src="img/teahouse.webp" alt="伴心見面廳裡等著第一次見面的獸人們" loading="lazy"></div><div class="tx"><span class="hud">02 // MEETING LOUNGE</span><h3>伴心見面廳</h3><p>在 App 上配對成功後，第一次見面的地方。獸人們通常會提早一個小時到，坐得很端正。</p></div></article>
+      <article class="pc"><div class="im"><img src="img/ark.webp" alt="倒插在河口、改成學校的拂曉號" loading="lazy"></div><div class="tx"><span class="hud">03 // ARK QUARTER</span><h3>方舟區</h3><p>人類住的地方。拂曉號倒插在河口，船殼改成了學校，外面纏著螺旋樓梯。</p></div></article>
+      <article class="pc"><div class="im"><img src="img/night.webp" alt="無月之夜，巨獸們踮著腳尖溜出灰岩監獄" loading="lazy"></div><div class="tx"><span class="hud">04 // GREYROCK</span><h3>灰岩監獄</h3><p>北方峽谷裡的高度戒護監獄，關著狂暴時傷過人、又始終沒有人類願意安撫的獸人。</p></div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+#night{position:relative;overflow:hidden}
+#night>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+#night::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),#090a1d99 40%,var(--bg))}
+#night .wrap{position:relative}
+.shh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.shh .big{font-weight:900;font-size:clamp(120px,20vw,240px);line-height:.9}
+.shh p{font-size:18px;max-width:26em}
+.shh .last{font-size:21px;font-weight:900;color:var(--pink)}
+.log{margin-top:34px;border-radius:18px;background:#07081acc;border:1px solid #ff5fa255;padding:18px 20px;backdrop-filter:blur(6px)}
+.log .h{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px;flex-wrap:wrap}
+.log ol{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;padding:8px 0;border-bottom:1px dashed #262a66;font-size:15px}
+.log li:last-child{border-bottom:0}
+.log time{font-family:"Chakra Petch",sans-serif;color:var(--cyan);white-space:nowrap}
+.log li.hot span{color:var(--pink);font-weight:700}
+@media(max-width:600px){.shh{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="night">
+  <img src="img/night.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="sh"><span class="hud">// 07 // THE MOONLESS NIGHT</span></div>
+    <div class="shh">
+      <div class="big glow">噓</div>
+      <div>
+        <h2 style="font-size:clamp(34px,5vw,56px)">無月之夜</h2>
+        <p style="margin-top:16px">瑟拉和伊歐這兩顆月亮，每隔幾十年才會同時躲進行星的影子裡。老一輩的獸人說，沒有月亮的晚上最容易狂暴。</p>
+        <p>那一夜，灰岩監獄的電網全面失效，能量閘門一起解鎖。天亮清點時，四十七名受刑人不見了。</p>
+        <p class="last">他們都還沒有自己的窩。</p>
+      </div>
+    </div>
+    <div class="log">
+      <div class="h"><span class="hud">GREYROCK FACILITY // NIGHT LOG</span><span>灰岩監獄　夜班紀錄</span></div>
+      <ol>
+        <li><time>23:41</time><span>瑟拉、伊歐進入全蝕，峽谷一片漆黑。</span></li>
+        <li><time>23:58</time><span>主電網失效，備用電源沒有啟動。</span></li>
+        <li class="hot"><time>00:04</time><span>全區能量閘門同時解鎖，原因不明。</span></li>
+        <li><time>00:11</time><span>巡邏艇兩艘失竊。</span></li>
+        <li><time>00:30</time><span>港口雷達出現多個未登記的小型訊號，正往城區和外環移動。</span></li>
+        <li><time>06:00</time><span>清點完畢：四十七名在逃。</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+#register{background:var(--bg2)}
+.wiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.wbox{border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.steps{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
+.steps span{flex:1 0 auto;padding:12px 14px;font-size:13.5px;color:var(--mute);text-align:center;border-bottom:3px solid transparent}
+.steps span.on{color:var(--ink);border-color:var(--pink)}
+.wbody{padding:22px}
+.wbody h3{font-size:22px}
+.wbody .hint{color:var(--mute);font-size:14.5px;margin:6px 0 16px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{font:inherit;font-size:15px;min-height:64px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:8px;line-height:1.35}
+.opt small{display:block;font-size:12.5px;color:var(--mute)}
+.opt.on{border-color:var(--pink);background:#3a1a4f}
+.wbody input[type=text]{width:100%;font:inherit;font-size:16px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
+.wnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.card2{border-radius:22px;padding:22px;background:linear-gradient(135deg,#ffe3f1,#fff4ea 45%,#dff9ff);color:#2a2560}
+.card2 .k{font-family:"Chakra Petch",sans-serif;font-size:12px;letter-spacing:.14em;color:#8b5cff}
+.card2 h3{font-size:26px;margin:6px 0 12px}
+.card2 dl{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:6px 10px;margin:0;font-size:15px}
+.card2 dt{color:#7a73b8}.card2 dd{margin:0;font-weight:700}
+.card2 pre{white-space:pre-wrap;font:14px/1.8 "Noto Sans TC",sans-serif;background:#fff;border-radius:14px;padding:14px;margin:16px 0 12px;color:#3b3670}
+@media(max-width:860px){.wiz{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="register">
+  <div class="wrap">
+    <div class="sh"><span class="hud">// 08 // ARRIVAL REGISTRATION</span><h2>入境登記</h2><p>填完這份入境單，複製貼到 Caveduck 的用戶角色資料，就能在格倫瓦生活了。</p></div>
+    <div class="wiz">
+      <div class="wbox">
+        <div class="steps" id="steps"></div>
+        <div class="wbody" id="wbody"></div>
+      </div>
+      <div class="card2">
+        <div class="k">GRENWA ARRIVAL CARD</div>
+        <h3>人類入境單</h3>
+        <dl id="summary"></dl>
+        <pre id="out"></pre>
+        <button class="btn" id="copyOut" type="button">複製入境單</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.col{border-radius:20px;padding:22px;background:var(--card);border-top:4px solid var(--ink)}
+.col.ok{border-color:#7dffc4}.col.no{border-color:var(--pink)}
+.col p{color:var(--mute);font-size:15px;margin:10px 0 0}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.end{position:relative;padding:clamp(90px,12vw,160px) max(5vw,16px);text-align:center;overflow:hidden;background:radial-gradient(70% 100% at 50% 100%,#3a1d6e,var(--bg) 70%)}
+.end p{margin:0 auto;font-size:clamp(28px,4vw,48px);font-weight:900;max-width:none}
+.end p+p{font-size:clamp(17px,2vw,21px);font-weight:500;color:var(--mute);margin-top:16px}
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
+</style>
+<section class="band" id="join">
+  <div class="wrap">
+    <div class="sh"><span class="hud">// 09 // FOR CREATORS</span><h2>給一起創作的朋友</h2></div>
+    <div class="cols">
+      <div class="col ok"><h3>自由決定</h3><p>獸種、外觀、狂暴的樣子、卡的氣氛、和人類相遇的方式、在城裡開新地點。</p></div>
+      <div class="col"><h3>請對齊</h3><p>互相安撫和心跳的三條規則；心跳配對由人類決定，一個人類可以有一整窩獸人；人類是少數，受寵愛也受尊敬。</p></div>
+      <div class="col no"><h3>請避開</h3><p>純血混血的階級、人類登記在獸人名下、項圈或任何「人類歸誰所有」的設定。</p></div>
+    </div>
+  </div>
+</section>
+<section class="end"><p class="glow">今晚記得鎖門。</p><p>不過，如果門外的那位看起來很冷，你可以考慮開門。</p></section>
+<footer>HUSH・無月之夜　獸人與人類的星際聯動世界觀　名稱與設定皆為暫定版本</footer>
+
+<script>
+{
+/* clock */
+const ck=document.getElementById('clock');const setT=()=>{const d=new Date();ck.textContent='格倫瓦 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};setT();setInterval(setT,30000);
+
+/* census */
+document.getElementById('dots').innerHTML=Array.from({length:200},(_,i)=>`<i${i===137?' class="h"':''}></i>`).join('');
+
+/* heartbeat lab */
+const path=document.getElementById('ecgPath'),nerve=document.getElementById('nerve'),bpmEl=document.getElementById('bpm'),calmEl=document.getElementById('calm'),say=document.getElementById('say'),ecg=document.querySelector('.ecg svg');
+const lines=[[20,'很好。巨狼的耳朵垂下來了，正把下巴靠到你肩上。'],[45,'還可以。巨狼的尾巴慢了下來，呼吸也平穩了一點。'],[70,'心跳有點快。巨狼還在低吼，但已經不再往前了。'],[101,'太緊張了！心跳快到沒有用，巨狼反而更不安。先深呼吸。']];
+const draw=()=>{const n=+nerve.value,beats=Math.round(4+n/18),w=800/beats;let d='M0 70';
+ for(let i=0;i<beats*2;i++){const x=i*w;d+=` L${x+w*.35} 70 L${x+w*.42} 62 L${x+w*.48} 70 L${x+w*.53} 70 L${x+w*.57} ${20-n*.08} L${x+w*.62} ${104+n*.08} L${x+w*.67} 70 L${x+w*.8} 64 L${x+w*.9} 70 L${x+w} 70`;}
+ path.setAttribute('d',d);bpmEl.textContent=Math.round(62+n*.9);calmEl.textContent=Math.max(6,Math.round(96-n*.88))+'%';ecg.style.setProperty('--spd',(3.2-n*.02).toFixed(2)+'s');say.textContent=lines.find(l=>n<l[0])[1];};
+nerve.addEventListener('input',draw);draw();
+
+/* species */
+const SP=[
+ {z:'land',n:'熊族',k:'BEAR',g:'熊',c:'#ffb98a',img:'bear',one:'冬天的人類最愛，抱起來像一床會呼吸的棉被。',s:[95,90,80,55],good:'體溫高、很會照顧人',bad:'睡著會不小心壓到人'},
+ {z:'land',n:'狼族',k:'WOLF',g:'狼',c:'#c9d1e8',img:'wolf',one:'群居的獸族，最懂窩的規矩，也最常為了窩裡的排位吵架。',s:[75,80,90,60],good:'忠心、守規矩',bad:'很會吃醋'},
+ {z:'land',n:'大貓族',k:'BIG CAT',g:'貓',c:'#ffd76a',img:'bigcat',one:'虎、豹、獅子。嘴上說不在乎，尾巴卻已經捲到人類腳邊了。',s:[80,70,65,70],good:'反應快、愛乾淨',bad:'半夜會在屋頂跑酷'},
+ {z:'land',n:'鹿族',k:'DEER',g:'鹿',c:'#f3c9a8',img:'deer',one:'溫柔安靜，很少狂暴，最適合第一次配對的人類。',s:[60,55,70,20],good:'脾氣好、聲音很輕',bad:'角很佔位子'},
+ {z:'land',n:'巨獸族',k:'GIANT',g:'犀',c:'#d9c7b8',img:'giant',one:'犀牛、大象這一類，全星球最可靠的靠墊。',s:[85,30,75,40],good:'力氣大、很有安全感',bad:'坐下去沙發會塌'},
+ {z:'sea',n:'鯨族',k:'WHALE',g:'鯨',c:'#7ab8ff',img:'whale',one:'體型最龐大的獸族。會唱很低很低的歌，人類貼著聽，比任何搖籃曲都好睡。',s:[70,5,85,15],good:'很會唱歌、脾氣極好',bad:'上岸太久會曬傷'},
+ {z:'sea',n:'鯊族',k:'SHARK',g:'鯊',c:'#9fb4c9',img:'shark',one:'長得最兇，其實最怕被人類討厭。一露齒笑就會亮出一整排尖牙，為此練習了很久怎麼閉著嘴微笑。',s:[40,0,75,75],good:'游得最快、很會保護人',bad:'一緊張就露牙齒'},
+ {z:'sea',n:'章魚族',k:'OCTOPUS',g:'章',c:'#ff8fb8',img:'octopus',one:'八隻手可以同時抱八個人類，可惜通常只抱得到一個。',s:[35,0,95,50],good:'手巧、什麼都會修',bad:'害羞時會變色'},
+ {z:'sea',n:'海獺族',k:'OTTER',g:'獺',c:'#c9a27a',img:'otter',one:'睡覺時一定要牽著手，不然會漂走，所以很常牽著人類的手睡。',s:[75,85,90,25],good:'愛笑、很會撿漂亮石頭',bad:'口袋裡永遠塞滿石頭'},
+ {z:'air',n:'鷹族',k:'EAGLE',g:'鷹',c:'#e7b46a',img:'eagle',one:'港口的空中巡邏隊。人類迷路的時候，通常第一個找到你的就是他們。',s:[65,60,55,65],good:'眼力最好、飛得最高',bad:'有點愛逞強'},
+ {z:'air',n:'貓頭鷹族',k:'OWL',g:'鴞',c:'#d8c3a5',img:'owl',one:'整晚醒著的夜班族，最常陪失眠的獸人和人類聊到天亮。',s:[60,75,70,30],good:'博學、很會聽人說話',bad:'白天叫不醒'},
+ {z:'air',n:'蝙蝠族',k:'BAT',g:'蝠',c:'#a78bfa',img:'bat',one:'耳朵最靈，隔著三條街都聽得見人類的心跳，所以最容易被心跳迷住。',s:[55,50,85,45],good:'聽力驚人、會找路',bad:'喜歡倒掛在你家門框上'},
+ {z:'air',n:'龍族',k:'DRAGON',g:'龍',c:'#7dffc4',img:'dragon',one:'星球上最稀有的獸族，據說比人類還少。喜歡收集亮晶晶的東西，人類也算在內。',s:[90,10,60,85],good:'能載人飛上浮空島',bad:'狂暴起來最難哄'}
+];
+const L=['體溫','毛量','黏人度','狂暴指數'],C=['#ff9a6b','#ffd76a','#ff5fa2','#8b5cff'],ZN={land:'陸',sea:'海',air:'空'};
+const dex=document.getElementById('dex'),tabs=document.getElementById('dextabs');
+let zone='all';
+const HAVE=new Set(['bear','wolf','bigcat','deer','giant','whale','shark','octopus','otter','eagle','owl','bat','dragon']); /* filenames of species images that exist, e.g. 'bear' */
+const card=s=>`<article class="sp"><div class="pic" style="background:radial-gradient(circle at 50% 35%,${s.c},#151843 80%)">${HAVE.has(s.img)?`<img src="img/${s.img}.webp" alt="${s.n}" loading="lazy">`:`<div class="ph">${s.g}<small>${s.k}</small></div>`}<span class="zone ${s.z}">${ZN[s.z]}族</span></div><div class="body"><span class="kind">${s.k}</span><h3>${s.n}</h3><p class="one">${s.one}</p><div class="bars">${s.s.map((v,i)=>`<div><span>${L[i]}</span><s><i style="width:${v}%;background:${C[i]}"></i></s></div>`).join('')}</div><dl><dt>長處</dt><dd>${s.good}</dd><dt class="x">短處</dt><dd>${s.bad}</dd></dl></div></article>`;
+const rt=()=>{const cnt=z=>z==='all'?SP.length:SP.filter(s=>s.z===z).length;
+ tabs.innerHTML=[['all','全部'],['land','陸族'],['sea','海族'],['air','空族']].map(([z,t])=>`<button type="button" role="tab" aria-selected="${zone===z}" class="${zone===z?'on':''}" data-z="${z}">${t}<b>${cnt(z)}</b></button>`).join('');
+ dex.innerHTML=SP.filter(s=>zone==='all'||s.z===zone).map(card).join('');dex.scrollLeft=0;};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zone=b.dataset.z;rt();});
+rt();
+const step=d=>{const c=dex.querySelector('.sp');if(c)dex.scrollBy({left:d*(c.offsetWidth+16),behavior:'smooth'});};
+document.getElementById('prev').addEventListener('click',()=>step(-1));document.getElementById('next').addEventListener('click',()=>step(1));
+
+/* matching app */
+const PF=[
+ {id:'bear',n:'穆恩',sp:'熊族',km:'0.8',hb:96,bio:'冬天限定暖爐，夏天也可以。會煮湯。',tg:['體溫高','會煮飯','抱抱專門']},
+ {id:'wolf',n:'席爾',sp:'狼族',km:'1.2',hb:91,bio:'窩裡的規矩我都懂。第一條：你最大。',tg:['守規矩','有點愛吃醋']},
+ {id:'bigcat',n:'卡烈',sp:'大貓族',km:'2.5',hb:88,bio:'沒有很想配對，只是剛好在線上。',tg:['嘴硬','尾巴很誠實']},
+ {id:'whale',n:'澪',sp:'鯨族',km:'海上 6',hb:94,bio:'睡不著的話，我可以唱歌給你聽。',tg:['海族','家裡有大浴缸']},
+ {id:'shark',n:'沙爾',sp:'鯊族',km:'3.1',hb:82,bio:'照片裡沒有露牙齒，練了很久。',tg:['游很快','很怕被討厭']},
+ {id:'deer',n:'禾安',sp:'鹿族',km:'0.5',hb:90,bio:'第一次配對的話，可以從我開始。我很安靜。',tg:['溫柔','新手友善']},
+ {id:'octopus',n:'八月',sp:'章魚族',km:'4.0',hb:85,bio:'什麼都會修，手也很多。',tg:['手巧','害羞會變色']},
+ {id:'owl',n:'夜白',sp:'貓頭鷹族',km:'1.8',hb:87,bio:'晚上都醒著。你也是嗎？',tg:['夜班','很會聽']},
+ {id:'otter',n:'波波',sp:'海獺族',km:'海上 2',hb:93,bio:'想找一個可以牽著手睡覺的人。',tg:['牽手睡','石頭收藏家']},
+ {id:'giant',n:'敦敦',sp:'巨獸族',km:'0.9',hb:89,bio:'沙發的錢我會賠。',tg:['很可靠','力氣大']},
+ {id:'eagle',n:'隼',sp:'鷹族',km:'高空 1',hb:84,bio:'迷路的時候，打給我。',tg:['巡邏隊','眼力好']},
+ {id:'bat',n:'幽幽',sp:'蝙蝠族',km:'就在你家門口',hb:99,bio:'其實我已經聽見你的心跳了。',tg:['聽力驚人','倒掛']},
+ {id:'dragon',n:'琉璃',sp:'龍族',km:'浮空島',hb:80,bio:'你是我見過最亮的東西。',tg:['超稀有','愛收集']}
+];
+let idx=0;const nestL=[];
+const deck=document.getElementById('deck'),toast=document.getElementById('toast'),nestTab=document.getElementById('nestTab');
+const pfHTML=p=>`<div class="pf" id="pf"><img src="img/${p.id}.webp" alt="${p.sp}${p.n}"><span class="liked">♡ 已經喜歡你了</span><span class="hb">心跳相容 ${p.hb}%</span><span class="stamp y">配對</span><span class="stamp n">略過</span><div class="info"><div class="nm">${p.n}<small>${p.sp}・${p.km}${/\d$/.test(p.km)?' 公里':''}</small></div><p class="bio">${p.bio}</p><div class="tg">${p.tg.map(t=>`<span>${t}</span>`).join('')}</div></div></div>`;
+const showCard=()=>{if(idx>=PF.length){deck.innerHTML='<div class="empty"><div><b style="color:var(--ink);font-size:18px">今晚的獸人都看完了</b><br>明天還會有新的獸人等你滑到他。</div></div>';return;}deck.innerHTML=pfHTML(PF[idx]);bindDrag();};
+const decide=yes=>{const c=document.getElementById('pf');if(!c||idx>=PF.length)return;const p=PF[idx];
+ c.style.transform=`translateX(${yes?140:-140}%) rotate(${yes?18:-18}deg)`;c.style.opacity='0';
+ if(yes){nestL.push(p);toast.textContent=`配對成功！你替${p.sp}的${p.n}繫上了繩結。他好像在發抖。`;}else toast.textContent=`你略過了${p.n}。他的耳朵垂下來了，但還是會繼續等。`;
+ nestTab.textContent='我的窩 '+nestL.length;idx++;setTimeout(showCard,330);renderNest();};
+function bindDrag(){const c=document.getElementById('pf');if(!c)return;let x0=null,dx=0;const y=c.querySelector('.stamp.y'),n=c.querySelector('.stamp.n');
+ c.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;c.style.transition='none';c.setPointerCapture(e.pointerId);});
+ c.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;y.style.opacity=Math.max(0,Math.min(1,dx/90));n.style.opacity=Math.max(0,Math.min(1,-dx/90));});
+ const end=()=>{if(x0==null)return;x0=null;c.style.transition='';if(Math.abs(dx)>90)decide(dx>0);else{c.style.transform='';y.style.opacity=0;n.style.opacity=0;}};
+ c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);}
+document.getElementById('yes').addEventListener('click',()=>decide(true));
+document.getElementById('no').addEventListener('click',()=>decide(false));
+document.getElementById('match').addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')decide(true);if(e.key==='ArrowLeft')decide(false);});
+const nest=document.getElementById('nest'),nl=document.getElementById('nl');
+function renderNest(){const R=110,c=170,a=nestL;let h=`<defs>${a.map((p,i)=>`<clipPath id="cp${i}"><circle r="30"/></clipPath>`).join('')}</defs><circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#262a66" stroke-width="2" stroke-dasharray="4 8"/>`;
+ a.forEach((p,k)=>{const t=-Math.PI/2+k*2*Math.PI/a.length,x=(c+R*Math.cos(t)).toFixed(1),y=(c+R*Math.sin(t)).toFixed(1);
+  h+=`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="#ff5fa2" stroke-width="2" stroke-dasharray="2 6"/><g transform="translate(${x} ${y})"><circle r="32" fill="#ff5fa2"/><image href="img/${p.id}.webp" x="-30" y="-30" width="60" height="60" clip-path="url(#cp${k})" preserveAspectRatio="xMidYMid slice"/><circle cx="22" cy="22" r="7" fill="#090a1d" stroke="#ff5fa2" stroke-width="3"/></g>`;});
+ h+=`<circle cx="${c}" cy="${c}" r="34" fill="#fff4ea"/><path d="M${c} ${c+8} c-6-7-16-2-12 5l12 10 12-10c4-7-6-12-12-5z" fill="#ff5fa2"/><text x="${c}" y="${c-6}" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1840">你</text>`;
+ nest.innerHTML=h;
+ nl.innerHTML=a.length?a.map((p,i)=>`<li><img src="img/${p.id}.webp" alt=""><div><b>${p.n}</b><span>${p.sp}・相容 ${p.hb}%・已繫繩結</span></div><button type="button" data-i="${i}">解除</button></li>`).join(''):'<li style="grid-template-columns:1fr;justify-items:center;color:var(--mute);padding:14px">你的窩還是空的。去「探索」滑滑看吧。</li>';}
+nl.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const p=nestL.splice(+b.dataset.i,1)[0];nestTab.textContent='我的窩 '+nestL.length;renderNest();toast.textContent=`你解開了${p.n}的繩結。他垂著耳朵，卻還是乖乖地讓你走了。`;});
+document.querySelector('.atabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.atabs button').forEach(x=>x.classList.toggle('on',x===b));const v=b.dataset.v;document.getElementById('vSwipe').hidden=v!=='swipe';document.getElementById('vNest').hidden=v!=='nest';});
+showCard();renderNest();
+
+/* registration wizard */
+const ST=[
+ {k:'name',t:'名字',q:'你叫什麼名字？',h:'獸人會用這個名字叫你。',type:'text'},
+ {k:'cold',t:'怕冷',q:'你有多怕冷？',h:'決定你多常往獸人懷裡鑽。',o:[['有一點','秋天開始穿外套'],['很怕','冬天手腳冰冰的'],['冬眠等級','沒有獸人就不出門']]},
+ {k:'beat',t:'心跳',q:'你的心跳是哪一種？',h:'決定你安撫獸人的效果。',o:[['慢而規律','安撫效果很好'],['普通','和大部分人類一樣'],['容易緊張','需要獸人先讓你安心']]},
+ {k:'home',t:'住處',q:'你住在哪裡？',h:'方舟區安全但管得多；外環自由但沒人保護。',o:[['方舟區','有護衛隊跟著'],['外環舊區','自己住在圓頂屋'],['剛下船','還沒決定']]},
+ {k:'pack',t:'窩',q:'你想要什麼樣的窩？',h:'可以複選，也可以暫時不選。',multi:true,o:[['熊族','冬天的棉被'],['狼族','最懂規矩'],['大貓族','嘴硬心軟'],['鹿族','溫柔安靜'],['巨獸族','可靠的靠墊'],['還沒想好','先自己住']]}
+];
+const ans={name:'',cold:null,beat:null,home:null,pack:[]};let cur=0;
+const stepsEl=document.getElementById('steps'),wb=document.getElementById('wbody'),sum=document.getElementById('summary'),out=document.getElementById('out');
+const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const val=k=>{const st=ST.find(s=>s.k===k);if(k==='name')return ans.name||'（未填）';if(k==='pack')return ans.pack.length?ans.pack.map(i=>st.o[i][0]).join('、'):'（未選）';return ans[k]==null?'（未選）':st.o[ans[k]][0];};
+const renderOut=()=>{sum.innerHTML=ST.map(s=>`<dt>${s.t}</dt><dd>${esc(val(s.k))}</dd>`).join('');
+ out.textContent=`【HUSH 無月之夜・人類入境單】\n名字：${val('name')}\n身分：住在格倫瓦的人類，心跳能讓狂暴的獸人平靜\n怕冷程度：${val('cold')}\n心跳：${val('beat')}\n住處：${val('home')}\n想要的窩：${val('pack')}\n備註：人類會自己決定要陪在誰身邊，可以和多位獸人配對，組成自己的「窩」。`;};
+const renderStep=()=>{stepsEl.innerHTML=ST.map((s,i)=>`<span class="${i===cur?'on':''}">其${'一二三四五'[i]}　${s.t}</span>`).join('');
+ const s=ST[cur];let body=`<h3>${s.q}</h3><p class="hint">${s.h}</p>`;
+ if(s.type==='text')body+=`<input type="text" id="nameIn" maxlength="20" placeholder="例如：小滿" value="${esc(ans.name)}" aria-label="名字">`;
+ else body+=`<div class="opts">${s.o.map((o,i)=>{const on=s.multi?ans.pack.includes(i):ans[s.k]===i;return `<button type="button" class="opt${on?' on':''}" data-i="${i}" aria-pressed="${on}">${o[0]}<small>${o[1]}</small></button>`}).join('')}</div>`;
+ body+=`<div class="wnav"><button type="button" class="btn ghost" id="back" ${cur===0?'disabled':''}>上一步</button><button type="button" class="btn" id="fwd">${cur===ST.length-1?'完成登記 ♡':'下一步'}</button></div>`;
+ wb.innerHTML=body;
+ const ni=document.getElementById('nameIn');if(ni)ni.addEventListener('input',()=>{ans.name=ni.value.trim();renderOut();});
+ wb.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(s.multi){const p=ans.pack;const none=s.o.length-1;if(i===none){ans.pack=p.includes(i)?[]:[i];}else{ans.pack=p.filter(x=>x!==none);ans.pack.includes(i)?ans.pack=ans.pack.filter(x=>x!==i):ans.pack.push(i);}}else ans[s.k]=i;renderStep();renderOut();}));
+ document.getElementById('back').addEventListener('click',()=>{if(cur>0){cur--;renderStep();}});
+ document.getElementById('fwd').addEventListener('click',()=>{if(cur<ST.length-1){cur++;renderStep();}else{document.getElementById('copyOut').focus();}});};
+renderStep();renderOut();
+const co=document.getElementById('copyOut');
+co.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(out.textContent);co.textContent='已複製 ♡';}catch(e){co.textContent='請手動選取複製';}setTimeout(()=>co.textContent='複製入境單',2000);});
+}
+</script>
+</body>
+</html>
